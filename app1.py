@@ -75,6 +75,49 @@ def api():
     with open(data_path, "r", encoding="utf-8") as f:
         payload = json.load(f)
     return jsonify(payload)
+
+# Submit to-do item
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    json_data = request.get_json(silent=True) or {}
+
+    item_name = (request.form.get("itemName") or json_data.get("itemName") or "").strip()
+    item_description = (
+        request.form.get("itemDescription")
+        or json_data.get("itemDescription")
+        or ""
+    ).strip()
+
+    if not item_name or not item_description:
+        if request.is_json:
+            return {"error": "itemName and itemDescription are required."}, 400
+        return render_template(
+            "index.html",
+            error="Please provide both Item Name and Item Description."
+        ), 400
+
+    try:
+        result = db["todo_items"].insert_one({
+            "itemName": item_name,
+            "itemDescription": item_description
+        })
+
+        if request.is_json:
+            return {
+                "status": "saved",
+                "id": str(result.inserted_id)
+            }, 201
+
+        return redirect(url_for("success"))
+
+    except Exception:
+        app.logger.exception("To-do item insertion failed")
+        if request.is_json:
+            return {"error": "Failed to save to-do item."}, 500
+        return render_template(
+            "index.html",
+            error="Could not save to-do item. Please try again."
+        ), 500
 # Success page
 @app.route("/success")
 def success():
