@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    {% if error %}
+    <div style="color: red; background: #ffe6e6; padding: 10px;">
+        {{ error }}
+    </div>
+{% endif %}
+
+    <form action="/submit" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Course:</label>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="Flask">Flask</option>
+            <option value="Web Development">Web Development</option>
+        </select>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
