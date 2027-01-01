@@ -6,6 +6,8 @@ from flask import Flask, render_template, request, redirect, url_for
 from pymongo import MongoClient
 from dotenv import load_dotenv
 import pymongo
+import json
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 
 # Load environment variables
 load_dotenv()
@@ -67,7 +69,12 @@ def submit():
             error="Data submission failed. Please try again."
         )
 
-
+@app.route("/api")
+def api():
+    data_path = os.path.join(app.root_path, "data.json")
+    with open(data_path, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    return jsonify(payload)
 # Success page
 @app.route("/success")
 def success():
@@ -76,3 +83,4 @@ def success():
 
 if __name__ == "__main__":
     app.run(debug=False)
+# reference: https://www.mongodb.com/docs/drivers/pymongo/

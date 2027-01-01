@@ -1,0 +1,7 @@
+{
+  "app": "flask-app",
+  "version": 1,
+  "items": [
+    { "id": 1, "name": "Sample Item" }
+  ]
+}
